@@ -1,16 +1,63 @@
-# React + Vite
+# Weather App
+ 
+This project is a simple **Weather App** that displays the current temperature, humidity and wind speed of a city you search.
+It gathers weather data from the [Open Weather API](https://openweathermap.org/api) and displays the information in a simple card.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![](example.gif)
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Built With
 
-## React Compiler
+- React
+- Vite
+- JavaScript
+- CSS
+- [Open Weather API](https://openweathermap.org/api)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Follow these instructions to run the project locally.
+
+### Prerequisites
+
+Make sure you have the following installed:
+- **Node.js**
+- **npm**
+
+---
+
+### Installation & Setup
+
+1. Clone the repository
+
+       git clone https://github.com/mujeebullah-khan/weather-app.git
+       cd weather-app
+
+2. Install dependencies
+
+       npm install
+
+3. Set up environment variables
+
+   This project uses an API key which is intentionally excluded from version control for security reasons.
+   You will have to create your own free API key from [Open Weather API](https://openweathermap.org/api) after creating an account.
+   A new API key may take upto 2 hours to activate.
+
+   - Create a `.env` file in the root directory
+   - Copy the contents of `.env.example` into `.env`
+   - Replace the placeholder value with your own API key
+
+       VITE_API_KEY=your_api_key_here
+
+5. Start the development server
+
+       npm run dev
+
+6. Open your browser and visit:
+
+       http://localhost:5173
+
+---
