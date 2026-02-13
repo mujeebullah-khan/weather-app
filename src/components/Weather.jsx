@@ -49,13 +49,14 @@ const Weather = () => {
                 return;
             }
 
-            // console.log(data)
+            console.log(data)
 
             const icon = allIcons[data.weather[0].icon] || clear_icon;
             setWeatherData({
                 humidity: data.main.humidity,
                 windSpeed: data.wind.speed,
                 temperature: Math.floor(data.main.temp),
+                feelsLike: Math.floor(data.main.feels_like),
                 location: data.name,
                 icon: icon
             })
@@ -65,42 +66,66 @@ const Weather = () => {
         }
     }
 
-    useEffect(()=>{
-        search("Toronto")
-    },[])
-
     return (
-    <div className="weather">
+    <div className="weather-wrapper">
+        
         <div className="search-bar">
-            <input ref={inputRef} type="text" placeholder="Search"/>
-            <img src={search_icon} alt="search-icon" onClick={()=>search(inputRef.current.value)}/>
+            <input 
+                ref={inputRef} 
+                type="text" 
+                placeholder="Enter City Name"
+                onKeyDown={(e) => {
+                    if(e.key === 'Enter') {
+                        search(inputRef.current.value)
+                        inputRef.current.value = ""
+                    }
+                }}
+            />
+            <img 
+                src={search_icon} 
+                alt="search-icon" 
+                onClick={() => {
+                    search(inputRef.current.value)
+                    inputRef.current.value = "" 
+                }}
+            />
         </div>
-        {weatherData ?
-        <>
-            <img src={weatherData.icon} alt="weather-icon" className='weather-icon'/>
-            <p className='temperature'>{weatherData.temperature}° C</p>
-            <p className='location'>{weatherData.location}</p>
 
-            <div className="weather-data">
-                <div className="column">
-                    <img src={humidity_icon} alt="humidity-icon"/>
-                    <div>
-                        <p>{weatherData.humidity}%</p>
-                        <span>Humidity</span>
+    {weatherData && (
+                <div className="weather-container">
+                    <div className="weather">
+                        <img src={weatherData.icon} alt="weather-icon" className="weather-icon"/>
+                        <p className="temperature">{weatherData.temperature}° C</p>
+                        <p className="location">{weatherData.location}</p>
+                    </div>
+
+                    <div className="weather-info">
+                        <div className="info-row">
+                            <img src={weatherData.icon} alt="weather-icon" />
+                            <div>
+                                <p>{weatherData.feelsLike}° C</p>
+                                <span>Feels like</span>
+                            </div>
+                        </div>
+                        <div className="info-row">
+                            <img src={humidity_icon} alt="humidity-icon" />
+                            <div>
+                                <p>{weatherData.humidity}%</p>
+                                <span>Humidity</span>
+                            </div>
+                        </div>
+                        <div className="info-row">
+                            <img src={wind_icon} alt="wind-icon" />
+                            <div>
+                                <p>{weatherData.windSpeed} Km/h</p>
+                                <span>Wind Speed</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div className="column">
-                    <img src={wind_icon} alt="wind-icon"/>
-                    <div>
-                        <p>{weatherData.windSpeed} Km/h</p>
-                        <span>Wind speed</span>
-                    </div>
-                </div>
-            </div>
-        </>:
-        <></>}
-    </div>
-  )
+            )}
+        </div>
+    )
 }
 
 export default Weather
